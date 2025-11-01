@@ -40,3 +40,64 @@
 
 - Category `hasMany` Products
 - Product `belongsTo` Category
+
+# Attributes and Variations
+
+## 1️⃣ attributes Table
+
+| Field       | Type   | Description |
+|------------|--------|-------------|
+| id         | bigint | Primary key |
+| name       | json   | Attribute name in multiple languages, e.g., {"fa": "رنگ", "en": "Color"} |
+| created_at | timestamp | Record creation timestamp |
+| updated_at | timestamp | Record update timestamp |
+
+**Notes:**
+- `name` field uses JSON for multi-language support.
+- Examples: color, size, material.
+
+---
+
+## 2️⃣ attribute_values Table
+
+| Field        | Type   | Description |
+|-------------|--------|-------------|
+| id          | bigint | Primary key |
+| attribute_id| foreignId | References `attributes.id` |
+| value       | json   | Attribute value in multiple languages, e.g., {"fa": "قرمز", "en": "Red"} |
+| created_at  | timestamp | Record creation timestamp |
+| updated_at  | timestamp | Record update timestamp |
+
+**Notes:**
+- Each attribute can have multiple values.
+- JSON allows multi-language support for each value.
+
+---
+
+## 3️⃣ variations Table
+
+| Field       | Type   | Description |
+|------------|--------|-------------|
+| id         | bigint | Primary key |
+| product_id | foreignId | References `products.id` |
+| sku        | string | Unique SKU code |
+| price      | decimal(10,2) | Price for this variation (nullable, override base price) |
+| stock      | integer | Stock for this variation |
+| options    | json   | Attribute values JSON, e.g., {"color":"red","size":"M"} |
+| created_at | timestamp | Record creation timestamp |
+| updated_at | timestamp | Record update timestamp |
+
+**Notes:**
+- `options` field stores all attribute-value pairs for this variation.
+- Multi-language handled through `attribute_values` table.
+- Flexible for any number of attributes and variations.
+
+---
+
+## Relationships
+
+- Product `hasMany` Variations
+- Variation `belongsTo` Product
+- Product `hasManyThrough` Attributes (optional helper)
+- Attribute `hasMany` AttributeValues
+
