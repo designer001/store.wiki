@@ -79,7 +79,7 @@ $product = Product::create([
 echo $product->getTranslation('title', 'en'); // Stethoscope
 $product->setTranslation('title', 'fr', 'Stéthoscope');
 $product->save();
-
+```
 # Models – Attributes & Variations
 
 ## 1️⃣ Attribute Model
@@ -116,6 +116,7 @@ $colorAttribute = Attribute::create([
 echo $colorAttribute->getTranslation('name', 'en'); // Color
 ```
 ## 2️⃣ AttributeValue Model
+```php
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
@@ -192,7 +193,7 @@ $variation = Variation::create([
 $options = $variation->options;
 echo $options['color']; // AttributeValue id
 ```
-##Relationships Overview
+## Relationships Overview
 
 Product hasMany Variations
 
@@ -202,7 +203,7 @@ Attribute hasMany AttributeValues
 
 AttributeValue belongsTo Attribute
 
-Notes:
+### Notes:
 
 options in Variation stores attribute-value pairs in JSON for flexibility.
 
